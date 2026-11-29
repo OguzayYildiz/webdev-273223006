@@ -87,4 +87,17 @@ Tested in Chromium with a disposable PostgreSQL fixture, a test student and a te
 - Staff showed loading, an empty daily report, and an invalid-date error. Adding a lab and adding a workstation each displayed success beside its own form without replacing the daily report status.
 - The site displayed the model's waiting, success and failure messages. Only the manual Book action created a reservation.
 
-The stable-layout claim and the loading, empty, error and success claims for every screen remain open. Browser checks covered the states above. Screenshots for the full course evidence set and the cache-disabled live Network trace are pending.
+The stable-layout claim and the loading, empty, error and success claims for every screen remain open. Browser checks covered the states above. The cache-disabled live Network trace remains pending.
+
+### Browser screenshots
+
+These screenshots show the actual local browser in a disposable fixture with a delayed fake model.
+
+| State | Screenshot |
+| --- | --- |
+| Availability loading | ![Loading status while the availability request is pending](ui-evidence/slot-loading.jpg) |
+| Weekend without slots | ![Weekend guidance and no bookable workstation slots](ui-evidence/slot-empty.jpg) |
+| Invalid date | ![Readable invalid-date error and Retry control](ui-evidence/slot-error.jpg) |
+| Successful reservation | ![Reservation confirmation and updated workstation grid](ui-evidence/slot-success.jpg) |
+| Model waiting | ![Looking for a slot status while the model request is pending](ui-evidence/model-waiting.jpg) |
+| Model fallback | ![Fallback message while manual booking remains available](ui-evidence/model-fallback.jpg) |

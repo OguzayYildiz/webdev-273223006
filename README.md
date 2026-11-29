@@ -99,10 +99,12 @@ The lecture tools continue to work from an unconfigured local workspace.
 
 The Render blueprint in `render.yaml` uses the Dockerfile, `/health` and the
 GitHub Actions gate. Configure a persistent Neon PostgreSQL instance as
-`DATABASE_URL`. Configure the Google web OAuth client using the actual Render
-HTTPS origin and add its `/auth/google/callback` route as an authorized redirect.
-Render supplies the origin and the blueprint generates the OAuth state-signing
-secret. The optional `GEMINI_API_KEY` enables model suggestions.
+`DATABASE_URL` when applying the blueprint. Once Render assigns the real HTTPS
+origin, register its `/auth/google/callback` route as the authorized redirect on
+the Google web OAuth client. Then set `GOOGLE_CLIENT_ID` and
+`GOOGLE_CLIENT_SECRET` on the Render service. Render supplies the origin and
+the blueprint generates the OAuth state-signing secret. Set `GEMINI_API_KEY`
+on the service if a live model key is available.
 
 Use `npm run create-user -- your-email@example.com staff` with
 `NEW_USER_PASSWORD` set securely in the operator shell to provision the first

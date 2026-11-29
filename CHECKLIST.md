@@ -28,7 +28,8 @@ Oguzay Yildiz · 273223006
 - [x] Linux CI passed the app tests, coverage, MCP and course checks. It built the image and verified session and lab data survived replacement of the app container against a separate PostgreSQL container. [CI evidence](https://github.com/OguzayYildiz/webdev-273223006/actions/runs/45395234183)
 - [x] Checked all five screens at 380, 768 and 1280 px in Chromium. Verified form labels, page titles, touch targets and the keyboard booking flow.
 - [x] Observed model loading, suggestion and fallback with a fake provider. An HTTP test confirmed that suggesting a slot writes no booking.
-- [ ] Complete full state and layout coverage and collect the screenshot set. The Exercise 4 course check remains 26/29 without a live URL.
+- [x] Captured six screenshots for the four reservation states and model waiting and fallback. See docs/UI.md.
+- [ ] Complete state and layout coverage across every screen. The Exercise 4 course check is 27/29 with the local screenshot evidence.
 - [ ] Public URL, real OAuth and live rollback evidence are pending. The student deferred Render and Neon setup.
 
 ## Exercise 5 · Peer review

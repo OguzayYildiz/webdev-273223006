@@ -65,3 +65,9 @@ The GitHub Actions run for `335431a` finished green across test, coverage, spec 
 - Delegated: Codex improved loading, stale suggestion handling, form feedback and touch targets. It ran the browser walkthrough against a local disposable database and an isolated fake model client.
 - Checkpoints: All five screens were verified at 380, 768 and 1280 pixels. The model indicated waiting, produced a labelled suggestion and showed a fallback. Returning to the original date during a pending request did not restore the stale result. The 34-test suite passed with 100% service coverage and 95.05% backend line coverage.
 - Pending: Full screenshot evidence, live Network timings and deployment checks, plus the peer's reciprocal feedback for Exercise 5.
+
+## 2026-11-30 · Exercise 4 browser screenshots and deployment preparation
+- Goal: Capture the six course UI evidence states and make the initial deployment independent of the later OAuth setup.
+- Delegated: Codex captured Chromium screenshots against a disposable local database and delayed test model, added the evidence to docs/UI.md and simplified the Render blueprint inputs.
+- Checkpoints: Reservation loading, weekend, invalid date and booking success were observed, followed by the model's pending and fallback messages. The course structure check passed 27/29.
+- Pending: Live deployment and remaining cross-screen state and layout evidence.

@@ -57,7 +57,7 @@ How I checked: Two signed-in test users and one signed-out request exercised aut
 ## 7. Known gaps, ranked by risk
 
 1. Public HTTPS, Google sign-in, restore/rollback and preservation of an application record across a real Render deployment are pending.
-2. All five screens were checked at 380, 768 and 1280 px in Chromium. The local walkthrough in docs/UI.md records the states exercised. Full state and layout coverage, the screenshot set and live request timings remain pending.
+2. All five screens were checked at 380, 768 and 1280 px in Chromium. The local walkthrough in docs/UI.md records the states exercised. Six local screenshots document the reservation states and the model waiting and fallback states. Full state and layout coverage and live request timings remain pending.
 3. A real Gemini request and actual token usage have not been measured. Timeout and fallback are covered with a fake provider.
 
 ## 8. Model feature
