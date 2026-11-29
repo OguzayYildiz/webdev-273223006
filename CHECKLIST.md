@@ -22,15 +22,15 @@ Oguzay Yildiz · 273223006
 
 ## Exercise 4 · Deployment
 
-- [ ] Verify a public deployment, provider sign-in and database persistence.
+- [x] Verified the public Render deployment and a 200 response from /health with Neon connected.
 - [x] Added Docker, deployment configuration, OAuth linking and readiness notes. The 33-test suite passed locally with 100% service lines and branches and 95.03% backend line coverage.
 - [x] Verified the four reservation states and no horizontal overflow on that screen at 380, 768 and 1280 px.
 - [x] Linux CI passed the app tests, coverage, MCP and course checks. It built the image and verified session and lab data survived replacement of the app container against a separate PostgreSQL container. [CI evidence](https://github.com/OguzayYildiz/webdev-273223006/actions/runs/45395234183)
 - [x] Checked all five screens at 380, 768 and 1280 px in Chromium. Verified form labels, page titles, touch targets and the keyboard booking flow.
 - [x] Observed model loading, suggestion and fallback with a fake provider. An HTTP test confirmed that suggesting a slot writes no booking.
 - [x] Captured six screenshots for the four reservation states and model waiting and fallback. See docs/UI.md.
-- [ ] Complete state and layout coverage across every screen. The Exercise 4 course check is 27/29 with the local screenshot evidence.
-- [ ] Public URL, real OAuth and live rollback evidence are pending. The student deferred Render and Neon setup.
+- [ ] Complete state and layout coverage across every screen. Exercise 4 is 33/34. The all-items UI checklist remains open.
+- [ ] Verify real Google sign-in, a live application record across redeployment, rollback and the live request waterfall.
 
 ## Exercise 5 · Peer review
 

@@ -4,9 +4,11 @@ Oguzay Yildiz · 273223006 · 2026-11-24
 
 ## 1. Live URL and how to verify it
 
-The public deployment is pending. `course.json` has no live URL yet. The Render dashboard requires an authenticated account, and the persistent PostgreSQL and OAuth credentials will be configured in the provider dashboards.
+The Campus Workstations web service is deployed on Render's free Docker plan and uses the existing Neon PostgreSQL database in Frankfurt. [Public application](https://campus-workstations-273223006.onrender.com/)
 
-How I checked: Local HTTP tests exercised `GET /health` and verified 200 with `{"status":"ok","db":"ok"}`. Linux CI built the Dockerfile and ran the production image against a separate PostgreSQL container. A staff account created a lab over HTTP. The same session could still see that lab after the application container was removed and recreated. [CI evidence](https://github.com/OguzayYildiz/webdev-273223006/actions/runs/45395234183) Public HTTPS, the deployed commit and the CI-gated rollout remain to be checked after deployment.
+How I checked: Render listed source commit 0e40c27 as Deployed with a 23-second Blueprint deployment. The public root redirected to the Campus Workstations sign-in page. After the Render wake-up screen, the public health endpoint returned HTTP 200 and `{"status":"ok","db":"ok"}`. The course Exercise 4 check passed 33/34, with the all-items UI checklist check still open. [Health endpoint](https://campus-workstations-273223006.onrender.com/health) · [Source commit](https://github.com/OguzayYildiz/webdev-273223006/commit/0e40c27)
+
+Linux CI separately verified that a lab record and staff session survived replacement of the application container while the PostgreSQL container stayed up. [CI evidence](https://github.com/OguzayYildiz/webdev-273223006/actions/runs/45395234183)
 
 ## 2. Environment variables
 
@@ -56,7 +58,7 @@ How I checked: Two signed-in test users and one signed-out request exercised aut
 
 ## 7. Known gaps, ranked by risk
 
-1. Public HTTPS, Google sign-in, restore/rollback and preservation of an application record across a real Render deployment are pending.
+1. Public HTTPS and the live database health are verified. Google sign-in, restore/rollback and preservation of an application record across a real Render deployment are pending.
 2. All five screens were checked at 380, 768 and 1280 px in Chromium. The local walkthrough in docs/UI.md records the states exercised. Six local screenshots document the reservation states and the model waiting and fallback states. Full state and layout coverage and live request timings remain pending.
 3. A real Gemini request and actual token usage have not been measured. Timeout and fallback are covered with a fake provider.
 

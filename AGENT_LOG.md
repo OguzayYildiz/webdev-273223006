@@ -71,3 +71,8 @@ The GitHub Actions run for `335431a` finished green across test, coverage, spec 
 - Delegated: Codex captured Chromium screenshots against a disposable local database and delayed test model, added the evidence to docs/UI.md and simplified the Render blueprint inputs.
 - Checkpoints: Reservation loading, weekend, invalid date and booking success were observed, followed by the model's pending and fallback messages. The course structure check passed 27/29.
 - Pending: Live deployment and remaining cross-screen state and layout evidence.
+
+## 2026-11-30 · Exercise 4 live Render deployment
+- Goal: Launch the public service using the selected existing Neon PostgreSQL database.
+- Checkpoints: The student granted Render access to the course repository only and submitted the database connection in the Render form. Render deployed 0e40c27. Browser and HTTP checks confirmed the public login page and a 200 health response with the database up. The course check passed 33/34.
+- Pending: Actual Google sign-in, the live record persistence and rollback exercise, full UI checklist coverage and live Network timings.
