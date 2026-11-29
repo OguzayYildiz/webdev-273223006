@@ -170,6 +170,34 @@ test('AC-7 authenticated suggestion endpoint leaves manual booking available wit
   assert.match(result.message, /select a slot yourself/i);
 });
 
+test('AC-7 a valid suggestion over HTTP names an available slot without booking it', async () => {
+  let called = 0;
+  const fixture = createApp(db, {
+    now,
+    modelClient: async ({ candidates }) => {
+      called += 1;
+      assert.ok(candidates.some(({ id }) => id === '2-16'));
+      return '2-16';
+    }
+  }).listen(0, '127.0.0.1');
+  try {
+    await once(fixture, 'listening');
+    const response = await fetch('http://127.0.0.1:' + fixture.address().port + '/api/labs/1/suggestion', {
+      method: 'POST', headers: { cookie: first, 'content-type': 'application/json' },
+      body: JSON.stringify({ date, preference: 'Late afternoon' })
+    });
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      suggestion: { id: '2-16', workstationId: 2, workstation: 'A-02', hour: 16, date }
+    });
+    assert.equal(called, 1);
+    const { rows } = await db.query('SELECT id FROM bookings WHERE workstation_id = 2 AND hour = 16');
+    assert.deepEqual(rows, []);
+  } finally {
+    await new Promise((resolve) => fixture.close(resolve));
+  }
+});
+
 test('a verified provider sign-in keeps the existing account and session rules', async () => {
   const health = await request('/health');
   assert.deepEqual(await health.json(), { status: 'ok', db: 'ok' });

@@ -4,7 +4,11 @@ if (main) {
   const results = document.querySelector('#results');
   const day = document.querySelector('#day');
   const screen = main.dataset.screen;
+  const retry = document.querySelector('#retry');
+  const suggestForm = document.querySelector('#suggest');
+  const suggestionFeedback = document.querySelector('#suggestion');
   let loadNumber = 0;
+  let dateRevision = 0;
 
   function element(tag, text) {
     const node = document.createElement(tag);
@@ -12,9 +16,9 @@ if (main) {
     return node;
   }
 
-  function report(message, error = false) {
-    status.textContent = message;
-    status.classList.toggle('error', error);
+  function report(message, error = false, target = status) {
+    target.textContent = message;
+    target.classList.toggle('error', error);
   }
 
   async function request(path, method = 'GET', value) {
@@ -22,6 +26,8 @@ if (main) {
       method,
       headers: value ? { 'content-type': 'application/json' } : {},
       body: value ? JSON.stringify(value) : undefined
+    }).catch(() => {
+      throw new Error('Check your connection and try again.');
     });
     if (response.status === 401) {
       location.assign('/login');
@@ -29,7 +35,7 @@ if (main) {
     }
     if (!response.ok) {
       const body = await response.json().catch(() => ({}));
-      throw new Error(body.error || 'The request could not be completed.');
+      throw new Error(body?.error || 'The request could not be completed.');
     }
     return response.status === 204 ? undefined : response.json();
   }
@@ -47,7 +53,7 @@ if (main) {
         status.focus();
         await load(success);
       } catch (error) {
-        report(error.message === 'Failed to fetch' ? 'Check your connection and try again.' : error.message, true);
+        report(error.message, true);
         button.disabled = false;
       }
     });
@@ -101,17 +107,21 @@ if (main) {
       }
       list.append(item);
     }
-    results.append(list);
-    return rows.length ? '' : 'There are no bookings to show.';
+    if (rows.length) {
+      results.append(list);
+      return '';
+    }
+    return screen === 'mine'
+      ? 'You have no upcoming bookings. Open Labs to reserve a workstation.'
+      : 'There are no bookings for this date. Choose another date to see its bookings.';
   }
 
   async function load(success = '') {
     const requestNumber = ++loadNumber;
     const selectedDate = day?.value;
-    const retry = document.querySelector('#retry');
     retry.hidden = true;
-    results.replaceChildren();
     report('Loading…');
+    results.inert = true;
     results.setAttribute('aria-busy', 'true');
     try {
       const query = '?date=' + encodeURIComponent(selectedDate);
@@ -120,41 +130,51 @@ if (main) {
           : '/api/bookings/mine';
       const result = await request(url);
       if (requestNumber !== loadNumber) return;
+      results.replaceChildren();
       const empty = screen === 'lab' ? drawSlots(result) : drawBookings(result);
       report([success, empty || (screen === 'lab' ? 'Workstations loaded.' : 'Bookings loaded.')].filter(Boolean).join(' '));
     } catch (error) {
       if (requestNumber !== loadNumber) return;
-      report(error.message === 'Failed to fetch' ? 'Could not load this screen. Check your connection and retry.' : error.message, true);
+      results.replaceChildren();
+      report(error.message, true);
       retry.hidden = false;
     } finally {
-      if (requestNumber === loadNumber) results.setAttribute('aria-busy', 'false');
+      if (requestNumber === loadNumber) {
+        results.inert = false;
+        results.setAttribute('aria-busy', 'false');
+      }
     }
   }
 
-  document.querySelector('#retry').addEventListener('click', () => load());
+  retry.addEventListener('click', () => {
+    status.focus();
+    load();
+  });
   day?.addEventListener('change', () => {
-    const suggestion = document.querySelector('#suggestion');
-    if (suggestion) suggestion.textContent = '';
+    dateRevision += 1;
+    if (suggestionFeedback) report('', false, suggestionFeedback);
     load();
   });
 
-  document.querySelector('#suggest')?.addEventListener('submit', async (event) => {
+  suggestForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const form = event.currentTarget;
     const submit = form.querySelector('button');
-    const feedback = document.querySelector('#suggestion');
     const date = day.value;
+    const revision = dateRevision;
+    if (!day.reportValidity()) return;
     submit.disabled = true;
-    feedback.textContent = 'Looking for a slot…';
+    report('Looking for a slot…', false, suggestionFeedback);
     try {
-      const result = await request(form.dataset.endpoint, 'POST', { date, preference: form.elements.preference.value });
-      if (day.value === date) {
-        feedback.textContent = result.suggestion
+      const result = await request(form.getAttribute('action'), 'POST', { date, preference: form.elements.preference.value });
+      if (revision === dateRevision) {
+        const message = result.suggestion
           ? 'Suggested slot: ' + result.suggestion.workstation + ' at ' + time(result.suggestion.hour) + '. Select Book to reserve it.'
           : result.message;
+        report(message, false, suggestionFeedback);
       }
     } catch {
-      if (day.value === date) feedback.textContent = 'Could not suggest a slot. Select a slot yourself.';
+      if (revision === dateRevision) report('Could not suggest a slot. Select a slot yourself.', true, suggestionFeedback);
     } finally {
       submit.disabled = false;
     }
@@ -164,15 +184,16 @@ if (main) {
     event.preventDefault();
     const form = event.currentTarget;
     const submit = form.querySelector('button');
+    const feedback = form.querySelector('.feedback');
     submit.disabled = true;
-    report('Saving lab…');
+    report('Saving lab…', false, feedback);
     try {
-      const lab = await request('/api/staff/labs', 'POST', Object.fromEntries(new FormData(form)));
+      const lab = await request(form.getAttribute('action'), 'POST', Object.fromEntries(new FormData(form)));
       document.querySelector('#lab-id').append(new Option(lab.name, lab.id, false, true));
       form.reset();
-      report('Lab added.');
+      report('Lab added.', false, feedback);
     } catch (error) {
-      report(error.message, true);
+      report(error.message, true, feedback);
     } finally {
       submit.disabled = false;
     }
@@ -182,18 +203,22 @@ if (main) {
     event.preventDefault();
     const form = event.currentTarget;
     const submit = form.querySelector('button');
+    const feedback = form.querySelector('.feedback');
     submit.disabled = true;
-    report('Saving workstation…');
+    report('Saving workstation…', false, feedback);
     try {
       await request('/api/staff/labs/' + form.elements.lab.value + '/workstations', 'POST', { label: form.elements.label.value });
       form.elements.label.value = '';
-      report('Workstation added.');
+      report('Workstation added.', false, feedback);
     } catch (error) {
-      report(error.message, true);
+      report(error.message, true, feedback);
     } finally {
       submit.disabled = false;
     }
   });
 
+  for (const button of document.querySelectorAll('#suggest button, #new-lab button, #new-workstation button')) {
+    button.disabled = false;
+  }
   load();
 }

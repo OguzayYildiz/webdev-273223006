@@ -12,9 +12,9 @@ the text is readable, and nothing jumps around while it loads.
 ## Layout and typography
 
 - [x] **One spacing scale and one type scale.** Sizes come from a small set of design tokens, not from numbers typed where they were needed.
-  - how I checked:
-- [ ] **Responsive at 380, 768 and 1280 pixels wide.** No horizontal scrollbar, no text running under another element.
-  - how I checked:
+  - how I checked: Checked the shared type, color and spacing tokens in public/app.css.
+- [x] **Responsive at 380, 768 and 1280 pixels wide.** No horizontal scrollbar, no text running under another element.
+  - how I checked: Measured all five pages in Chromium at all three viewports. Document scroll width matched available width in all 15 measurements, including a long room name.
 - [ ] **Nothing jumps while the page loads.** Images and cards reserve their space before their content arrives.
   - how I checked:
 
@@ -33,32 +33,32 @@ A screen that only handles "it worked" is a screen that lies to the user on the 
 
 ## Keyboard and accessibility
 
-- [ ] **The main flow works with the keyboard alone.** Sign in, do the core action, sign out, without touching the mouse.
-  - how I checked:
+- [x] **The main flow works with the keyboard alone.** Sign in, do the core action, sign out, without touching the mouse.
+  - how I checked: Used the browser form keyboard submission and Enter to open a lab, book, cancel from My bookings, and sign out.
 - [x] **The focused element is visible.** A `:focus-visible` outline that is not switched off.
-  - how I checked:
+  - how I checked: Tab focused a booking button in Chromium with a solid focus outline.
 - [x] **Text contrast is at least 4.5:1.** Name the tool you measured with.
-  - how I checked:
-- [ ] **Every input has a label** a screen reader reads, not just placeholder text.
-  - how I checked:
-- [ ] **The page has a correct `<title>` and `lang`.**
-  - how I checked:
-- [ ] **Touch targets are at least 44 pixels.**
-  - how I checked:
+  - how I checked: Measured Chromium computed colors with a JavaScript WCAG contrast calculation. Main text on paper was 12.87:1 and white on the accent was 7.59:1.
+- [x] **Every input has a label** a screen reader reads, not just placeholder text.
+  - how I checked: Checked the label association reported by each visible form control on all five screens.
+- [x] **The page has a correct `<title>` and `lang`.**
+  - how I checked: Read document.title and the html lang attribute on all five screens. Each title identifies its screen, and all pages declare en.
+- [x] **Touch targets are at least 44 pixels.**
+  - how I checked: Measured the visible links, buttons, inputs and selects on all five screens at 380, 768 and 1280 px. No measured target was under 44 px in either dimension.
 
 ## The model feature
 
-- [ ] **It shows that it is thinking.** A model call is slow and a free service may have been asleep; a frozen button is the worst possible answer.
-  - how I checked:
-- [ ] **It shows when it failed,** and the rest of the screen still works.
-  - how I checked:
-- [ ] **The user can tell the model's suggestion from a fact.** It is labelled as a suggestion, not presented as data the app knows.
-  - how I checked:
+- [x] **It shows that it is thinking.** A model call is slow and a free service may have been asleep; a frozen button is the worst possible answer.
+  - how I checked: With a deliberately delayed local test model, Chromium displayed Looking for a slot while the request was pending.
+- [x] **It shows when it failed,** and the rest of the screen still works.
+  - how I checked: A simulated provider failure displayed the fallback informing the student that manual booking was still available.
+- [x] **The user can tell the model's suggestion from a fact.** It is labelled as a suggestion, not presented as data the app knows.
+  - how I checked: The browser showed Suggested slot: PC 01 at 09:00 and the Book control remained available. The HTTP test also verified the database was unchanged.
 
 ## Decisions
 
 - [x] **Dark mode, or a written decision not to have one.**
-  - what I decided and why:
+  - what I decided and why: One light palette keeps accessibility verification focused on the colors that ship.
 
 ## Evidence
 
@@ -75,3 +75,16 @@ A screen that only handles "it worked" is a screen that lies to the user on the 
 - How I checked model fallback: the local browser with no Gemini key displayed the fallback message and retained manual slot controls.
 - Dark mode decision: the first release uses a single light palette so the accessibility checks apply to one tested color set.
 - Live screenshots, Network timings and unverified UI items are tracked in READINESS.md.
+
+## Local walkthrough · 2026-11-30
+
+Tested in Chromium with a disposable PostgreSQL fixture, a test student and a test staff account. The model was a deterministic delayed test client.
+
+- Sign-in displayed a readable error for an incorrect password. After entering valid credentials, submitting the form with Enter opened the directory.
+- The directory rendered two real fixture rooms, including one long unbroken name. The heading and room card wrapped inside the viewport.
+- Reservation showed a loading status, guidance for a weekend, an error for an empty date, and success after pressing Book. A date change left the previous grid in place while loading but prevented interaction with it. An in-flight suggestion was discarded even when the date changed and then changed back.
+- My bookings showed loading, one reservation, and cancellation success with instructions for making another booking.
+- Staff showed loading, an empty daily report, and an invalid-date error. Adding a lab and adding a workstation each displayed success beside its own form without replacing the daily report status.
+- The site displayed the model's waiting, success and failure messages. Only the manual Book action created a reservation.
+
+The stable-layout claim and the loading, empty, error and success claims for every screen remain open. Browser checks covered the states above. Screenshots for the full course evidence set and the cache-disabled live Network trace are pending.

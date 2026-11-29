@@ -13,12 +13,13 @@ const { bookingService, localTime, ServiceError } = require('./services/booking'
 const { handleBooking } = require('./booking-routes');
 const { geminiClient, suggestionService } = require('./services/suggestion');
 
-function createApp(db, { publicBaseUrl, secure = false, now, modelKey, modelName, google = {} } = {}) {
+function createApp(db, { publicBaseUrl, secure = false, now, modelKey, modelName,
+  modelClient = geminiClient({ key: modelKey, model: modelName }), google = {} } = {}) {
   const provider = googleSignIn({ ...google, baseUrl: publicBaseUrl });
   const auth = authService(identity(db));
   const labs = labService(labData(db));
   const booking = bookingService(bookingData(db), { now });
-  const suggest = suggestionService(booking, geminiClient({ key: modelKey, model: modelName }));
+  const suggest = suggestionService(booking, modelClient);
   const script = readFileSync(join(__dirname, '../public/booking.js'));
   const css = readFileSync(join(__dirname, '../public/app.css'));
   const session = (token) => `sid=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${token ? 28800 : 0}${secure ? '; Secure' : ''}`;
