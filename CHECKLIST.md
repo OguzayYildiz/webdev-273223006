@@ -35,7 +35,7 @@ Oguzay Yildiz · 273223006
 
 ## Exercise 5 · Peer review
 
-- [x] Pinned the assigned peer's commit and drafted six findings in REVIEW.md. The Exercise 5 structural check reported 14/16.
+- [x] Pinned 13ahmeteren/webdev1-273223026 at fbcbab2 and recorded six source-review candidates in REVIEW.md. The Exercise 5 structural check reported 14/16.
 - [ ] Complete the independent review pass, student triage and reciprocal review.
 - [ ] Record any peer-requested fixes with failing-test and fix commits, then verify CI and redeployment.
 - [ ] Write student-authored DEFENSE.md and complete the course assistant walkthrough.

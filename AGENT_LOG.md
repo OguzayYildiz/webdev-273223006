@@ -76,3 +76,8 @@ The GitHub Actions run for `335431a` finished green across test, coverage, spec 
 - Goal: Launch the public service using the selected existing Neon PostgreSQL database.
 - Checkpoints: The student granted Render access to the course repository only and submitted the database connection in the Render form. Render deployed 0e40c27. Browser and HTTP checks confirmed the public login page and a 200 health response with the database up. The course check passed 33/34.
 - Pending: Actual Google sign-in, the live record persistence and rollback exercise, full UI checklist coverage and live Network timings.
+
+## 2026-12-14 · Exercise 5 review of the assigned peer
+- The student supplied 13ahmeteren/webdev1-273223026 as the assigned target. This review supersedes the earlier snapshot of a different repository.
+- Codex assessed KernelPulse at fbcbab2 by reading source and specification. Four findings had source evidence, one candidate was a false positive, and one needs an interaction check. No peer code was executed.
+- Exercise 5 structural check returned 14/16. The two failures concern test-first commit evidence. Independent review, student triage and reciprocal feedback remain pending.
