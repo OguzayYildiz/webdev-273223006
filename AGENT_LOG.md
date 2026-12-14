@@ -85,3 +85,7 @@ The GitHub Actions run for `335431a` finished green across test, coverage, spec 
 ## 2026-12-14 · Exercise 5 browser follow-up
 - Served the assigned peer's pinned frontend with a local synthetic API. In Chromium, both delayed parse responses replaced manual input. The stub recorded two parse requests and zero benchmark writes.
 - Confirmed the overlapping live regions in the browser DOM and updated the draft precision to 5/6. GitHub public issues and pull requests supplied no reciprocal feedback about Campus Workstations.
+
+## 2026-12-14 · Exercise 5 independent pass
+- A separate Codex session with no earlier review context inspected the pinned KernelPulse source. Its prompt followed the engineer's browser and MCP workflows and asked for observable acceptance gaps, UI behavior and data lifecycle evidence.
+- Compared seven candidate groups with Pass A. Verified the new behavior using source reads, a local Chromium fixture, the isolated fallback parser and in-memory SQLite. No peer deployment was contacted.
