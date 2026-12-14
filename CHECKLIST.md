@@ -29,7 +29,7 @@ Oguzay Yildiz · 273223006
 - [x] Checked all five screens at 380, 768 and 1280 px in Chromium. Verified form labels, page titles, touch targets and the keyboard booking flow.
 - [x] Observed model loading, suggestion and fallback with a fake provider. An HTTP test confirmed that suggesting a slot writes no booking.
 - [x] Captured six screenshots for the four reservation states and model waiting and fallback. See docs/UI.md.
-- [ ] Complete state and layout coverage across every screen. Exercise 4 is 33/34. The all-items UI checklist remains open.
+- [x] Verified loading, empty, error, success and layout stability across the five screens in Chromium with a disposable fixture. See docs/UI.md.
 - [x] Verified live invalid JSON, missing-page and signed-out write responses (400, 404 and 401).
 - [x] Verified real Google sign-in on Render on 2026-12-14. The protected labs page stayed signed in after reload.
 - [ ] Verify a live application record across redeployment, rollback and the live request waterfall.

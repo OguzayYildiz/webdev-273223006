@@ -14,12 +14,13 @@ ${user.role === 'staff' ? '<a href="/staff">Staff</a>' : ''}
 <header><div class="wrap top"><a class="brand" href="/">TU Sofia <span>Campus Workstations</span></a>${navigation}</div></header>
 <main id="main" class="wrap" data-screen="${screen}" data-endpoint="${endpoint}">${content}</main>
 <footer class="wrap">Technical University of Sofia · Web Development</footer>
-${screen ? '<script src="/assets/booking.js" defer></script>' : ''}</body></html>`;
+<p id="navigation-status" role="status" class="navigation-status"></p>
+<script src="/assets/booking.js" defer></script></body></html>`;
 }
 
 function login(error = '', google = false) {
   return page('Sign in', `<section class="narrow"><h1>Sign in</h1>
-<p class="lede">Use your account to view labs and book a workstation.</p>
+<p class="lede">Enter your email address and password to view labs and book a workstation.</p>
 <form class="panel stack" method="post" action="/login">
 ${error ? `<p role="alert" class="error">${escapeHtml(error)}</p>` : ''}
 <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" maxlength="254" required>
@@ -36,7 +37,7 @@ function labs(labList, user) {
 ${rows ? `<ul class="rooms">${rows}</ul>` : '<p class="panel">No labs are listed yet. Check back later.</p>'}`, user);
 }
 
-const statusRegion = '<p id="status" role="status" tabindex="-1">Loading…</p><button id="retry" type="button" hidden>Retry</button><div id="results"></div>';
+const statusRegion = '<div class="result-status"><p id="status" role="status" tabindex="-1">Loading…</p><button id="retry" type="button" hidden>Retry</button></div><div id="results" aria-busy="true"></div>';
 
 function booking(lab, date, user) {
   return page(lab.name, `<p><a class="control-link" href="/labs">All labs</a></p><h1>${escapeHtml(lab.name)}</h1>

@@ -15,21 +15,21 @@ the text is readable, and nothing jumps around while it loads.
   - how I checked: Checked the shared type, color and spacing tokens in public/app.css.
 - [x] **Responsive at 380, 768 and 1280 pixels wide.** No horizontal scrollbar, no text running under another element.
   - how I checked: Measured all five pages in Chromium at all three viewports. Document scroll width matched available width in all 15 measurements, including a long room name.
-- [ ] **Nothing jumps while the page loads.** Images and cards reserve their space before their content arrives.
-  - how I checked:
+- [x] **Nothing jumps while the page loads.** Images and cards reserve their space before their content arrives.
+  - how I checked: At 380, 768 and 1280 px in Chromium, measured the heading, first control group, status and results positions before and after the delayed data arrived. All nine comparisons on the three data-loading screens matched. Sign-in and Labs render their content with the document and show pending navigation in a fixed position.
 
 ## The four states, on every screen
 
 A screen that only handles "it worked" is a screen that lies to the user on the day it matters.
 
-- [ ] **Loading.** Something tells the user the app is working, within about 100 ms.
-  - how I checked:
-- [ ] **Empty.** The screen says what this list is for and what to do next, instead of showing nothing.
-  - how I checked:
-- [ ] **Error.** A sentence a person can read. Never a raw JSON body, never a stack trace, never just "Error".
-  - how I checked:
-- [ ] **Success.** The user can see that what they did took effect, without reloading the page to find out.
-  - how I checked:
+- [x] **Loading.** Something tells the user the app is working, within about 100 ms.
+  - how I checked: A browser observer recorded the sign-in and Labs navigation status updates within 0–1 ms of the triggering event. The other three screens displayed Loading while their delayed requests were pending.
+- [x] **Empty.** The screen says what this list is for and what to do next, instead of showing nothing.
+  - how I checked: Checked the untouched sign-in form and empty required-field validation, the directory with no labs, a weekend with no workstations, an empty personal booking list and a date with no staff report rows.
+- [x] **Error.** A sentence a person can read. Never a raw JSON body, never a stack trace, never just "Error".
+  - how I checked: Tried an incorrect password, simulated directory and personal-booking query failures, and cleared the reservation and staff report dates. All five screens displayed readable messages. Retry recovered the personal booking list.
+- [x] **Success.** The user can see that what they did took effect, without reloading the page to find out.
+  - how I checked: Sign-in opened the lab directory and the directory showed its room link. Booking changed a slot to Cancel. Cancelling from My bookings cleared the list and confirmed cancellation. The staff forms confirmed both additions on the page.
 
 ## Keyboard and accessibility
 
@@ -87,7 +87,19 @@ Tested in Chromium with a disposable PostgreSQL fixture, a test student and a te
 - Staff showed loading, an empty daily report, and an invalid-date error. Adding a lab and adding a workstation each displayed success beside its own form without replacing the daily report status.
 - The site displayed the model's waiting, success and failure messages. Only the manual Book action created a reservation.
 
-The stable-layout claim and the loading, empty, error and success claims for every screen remain open. Browser checks covered the states above. The cache-disabled live Network trace remains pending.
+## Local walkthrough · 2026-12-14
+
+Used Chromium against an in-memory PostgreSQL fixture with student and staff accounts. The fixture delayed directory responses by 1.4 seconds and booking queries by 1.2 seconds. It returned an empty or failed laboratory directory on demand and made one personal-booking read fail so the browser could exercise Retry. All writes in this walkthrough used the fixture.
+
+| Screen | Loading | Empty | Error | Success |
+| --- | --- | --- | --- | --- |
+| Sign in | Signing in status | Instructions and required email validation | Incorrect password message | Redirect opened Computer labs |
+| Labs | Loading page while navigating from a lab | No labs listed, with next step | Readable error after an injected directory failure | Electronics Lab link appeared |
+| Reservation | Loading during delayed availability | Weekend guidance | Choose a valid date | Booking confirmed and slot changed to Cancel |
+| My bookings | Loading during delayed list read | No upcoming bookings, with directions to Labs | Readable query error and successful Retry | Cancellation confirmed and row removed |
+| Staff | Loading during delayed daily report | No bookings for the date, with guidance | Choose a valid date | Lab and workstation additions confirmed |
+
+At 380, 768 and 1280 px there was no horizontal overflow on the five screens. Across the nine delayed data loads, the measured heading, status, result start and first control group positions were stable wherever those elements existed. For the document navigations, the 0–1 ms reading measures the DOM status update and excludes network and paint time. The cache-disabled live Network trace remains pending.
 
 ### Browser screenshots
 

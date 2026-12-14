@@ -1,5 +1,33 @@
 const main = document.querySelector('main[data-screen]');
-if (main) {
+const navigationStatus = document.querySelector('#navigation-status');
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+    event.metaKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;
+  const destination = new URL(link.href);
+  if (destination.origin !== location.origin ||
+    (destination.pathname === location.pathname && destination.search === location.search && destination.hash)) return;
+  navigationStatus.textContent = destination.pathname === '/auth/google' ? 'Opening Google sign-in…' : 'Loading page…';
+});
+
+for (const form of document.querySelectorAll('form[action="/login"], form[action="/logout"]')) {
+  form.addEventListener('submit', (event) => {
+    if (event.defaultPrevented) return;
+    if (event.submitter) event.submitter.disabled = true;
+    navigationStatus.textContent = form.getAttribute('action') === '/login' ? 'Signing in…' : 'Signing out…';
+  });
+}
+
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  navigationStatus.textContent = '';
+  for (const button of document.querySelectorAll('form[action="/login"] button, form[action="/logout"] button')) {
+    button.disabled = false;
+  }
+});
+
+if (main?.dataset.screen) {
   const status = document.querySelector('#status');
   const results = document.querySelector('#results');
   const day = document.querySelector('#day');
@@ -37,7 +65,10 @@ if (main) {
       const body = await response.json().catch(() => ({}));
       throw new Error(body?.error || 'The request could not be completed.');
     }
-    return response.status === 204 ? undefined : response.json();
+    if (response.status === 204) return;
+    return response.json().catch(() => {
+      throw new Error('The server returned an unreadable response. Try again.');
+    });
   }
 
   const time = (hour) => String(hour).padStart(2, '0') + ':00';
@@ -88,7 +119,11 @@ if (main) {
       section.append(list);
       results.append(section);
     }
-    return data.workstations.length ? '' : 'No workstations for this date. Choose a weekday or another lab.';
+    if (!data.workstations.length) return 'No workstations for this date. Choose a weekday or another lab.';
+    if (!data.workstations.some((workstation) => workstation.slots.some((slot) => slot.available))) {
+      return 'No slots are available. Choose another date or lab.';
+    }
+    return '';
   }
 
   function drawBookings(rows) {
@@ -136,7 +171,7 @@ if (main) {
     } catch (error) {
       if (requestNumber !== loadNumber) return;
       results.replaceChildren();
-      report(error.message, true);
+      report([success, error.message].filter(Boolean).join(' '), true);
       retry.hidden = false;
     } finally {
       if (requestNumber === loadNumber) {
