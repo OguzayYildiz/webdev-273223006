@@ -32,7 +32,9 @@ Oguzay Yildiz · 273223006
 - [x] Verified loading, empty, error, success and layout stability across the five screens in Chromium with a disposable fixture. See docs/UI.md.
 - [x] Verified live invalid JSON, missing-page and signed-out write responses (400, 404 and 401).
 - [x] Verified real Google sign-in on Render on 2026-12-14. The protected labs page stayed signed in after reload.
-- [ ] Verify a live application record across redeployment, rollback and the live request waterfall.
+- [x] Measured the live reservation waterfall with Chrome DevTools and the browser cache disabled. All four application requests returned HTTP 200. See READINESS.md.
+- [x] Verified the same test reservation in the application and Neon after a 38.9-second Render redeploy. [Redeploy](https://dashboard.render.com/web/srv-dc6ac1h5efls73b1rlsg/deploys/dep-dcg2tobncjis73embnfg)
+- [x] Verified an 11.3-second Render rollback and the same surviving reservation. Restored the current release and the After CI Checks Pass auto-deploy setting. [Rollback](https://dashboard.render.com/web/srv-dc6ac1h5efls73b1rlsg/deploys/dep-dcg2ub4ipgvc739krjog) · [Restored release](https://dashboard.render.com/web/srv-dc6ac1h5efls73b1rlsg/deploys/dep-dcg2ulkipgvc739ksn4g)
 
 ## Exercise 5 · Peer review
 

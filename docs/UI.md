@@ -99,7 +99,7 @@ Used Chromium against an in-memory PostgreSQL fixture with student and staff acc
 | My bookings | Loading during delayed list read | No upcoming bookings, with directions to Labs | Readable query error and successful Retry | Cancellation confirmed and row removed |
 | Staff | Loading during delayed daily report | No bookings for the date, with guidance | Choose a valid date | Lab and workstation additions confirmed |
 
-At 380, 768 and 1280 px there was no horizontal overflow on the five screens. Across the nine delayed data loads, the measured heading, status, result start and first control group positions were stable wherever those elements existed. For the document navigations, the 0–1 ms reading measures the DOM status update and excludes network and paint time. The cache-disabled live Network trace remains pending.
+At 380, 768 and 1280 px there was no horizontal overflow on the five screens. Across the nine delayed data loads, the measured heading, status, result start and first control group positions were stable wherever those elements existed. For the document navigations, the 0–1 ms reading measures the DOM status update and excludes network and paint time. The separate cache-disabled live measurement is recorded in [the readiness report](../READINESS.md#5-request-waterfall).
 
 ### Browser screenshots
 

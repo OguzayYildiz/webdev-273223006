@@ -6,11 +6,19 @@ Oguzay Yildiz · 273223006 · 2026-11-24
 
 The Campus Workstations web service is deployed on Render's free Docker plan and uses the existing Neon PostgreSQL database in Frankfurt. [Public application](https://campus-workstations-273223006.onrender.com/)
 
-How I checked: Render listed source commit 0e40c27 as Deployed with a 23-second Blueprint deployment. The public root redirected to the Campus Workstations sign-in page. After the Render wake-up screen, the public health endpoint returned HTTP 200 and `{"status":"ok","db":"ok"}`. The course Exercise 4 check passed 33/34, with the all-items UI checklist check still open. [Health endpoint](https://campus-workstations-273223006.onrender.com/health) · [Source commit](https://github.com/OguzayYildiz/webdev-273223006/commit/0e40c27)
+How I checked: Render listed source commit 0e40c27 as Deployed with a 23-second Blueprint deployment. The public root redirected to the Campus Workstations sign-in page. After the Render wake-up screen, the public health endpoint returned HTTP 200 and `{"status":"ok","db":"ok"}`. The course Exercise 4 check passed 34/34 after the UI checklist update. [Health endpoint](https://campus-workstations-273223006.onrender.com/health) · [Source commit](https://github.com/OguzayYildiz/webdev-273223006/commit/0e40c27)
 
 On 2026-12-14, Render marked the environment update for c846a17 live. The first Google callback displayed a verification error. A fresh sign-in completed through Google and opened the protected /labs page. After reloading, the Computer labs heading and Sign out button were still visible. [Render deployment](https://dashboard.render.com/web/srv-dc6ac1h5efls73b1rlsg/deploys/dep-dcg2hchksfps73f8l9og)
 
 Linux CI separately verified that a lab record and staff session survived replacement of the application container while the PostgreSQL container stayed up. [CI evidence](https://github.com/OguzayYildiz/webdev-273223006/actions/runs/45395234183)
+
+On 2026-12-14, the live lab directory was empty. A labelled test room and workstation were added in Neon to exercise real booking without occupying an existing lab. The signed-in student booked Lab 4 Test PC for 2026-12-15 at 09:00 Europe/Sofia. My bookings showed the reservation and Neon returned booking ID 1. The test records were kept as evidence.
+
+| Render action | Source | Observed result |
+| --- | --- | --- |
+| Manually redeploy current commit | `a25fe6f` | Live after 38.9 seconds. My bookings still displayed the reservation and Neon returned the same ID, date, and hour. [Deploy event](https://dashboard.render.com/web/srv-dc6ac1h5efls73b1rlsg/deploys/dep-dcg2tobncjis73embnfg) |
+| Roll back to the previous successful release | `6111587` | Live after 11.3 seconds. My bookings and the Neon query still showed the same reservation. [Rollback event](https://dashboard.render.com/web/srv-dc6ac1h5efls73b1rlsg/deploys/dep-dcg2ub4ipgvc739krjog) |
+| Restore the current release | `a25fe6f` | Render showed Live. The same reservation still appeared in My bookings. Auto-Deploy was restored to After CI Checks Pass and verified in Settings. [Restore event](https://dashboard.render.com/web/srv-dc6ac1h5efls73b1rlsg/deploys/dep-dcg2ulkipgvc739ksn4g) |
 
 ## 2. Environment variables
 
@@ -36,7 +44,7 @@ How I checked: The application, OAuth adapter and MCP entry point read these var
 - Google unavailable or misconfigured: Password sign-in remains available. Tests used a fake provider and checked invalid, expired and unverified callbacks as well as a verified login on the existing account.
 - Live invalid input and missing page: A sign-in request with invalid JSON returned HTTP 400 with a readable message. A request to an unknown page returned 404 with a readable message. Observed on 2026-12-14.
 - Invalid booking date: The browser displayed “Choose a valid date.”. An API test also observed 422.
-- Bad release: The Render rollback and its duration still need live verification. The Lab 2 coverage job did fail on the failing code and kept the CI run red.
+- Bad release: The live rollback drill reached the previous successful release in 11.3 seconds and preserved the Neon booking. The current release and CI-gated auto-deploy were restored afterward.
 
 ## 4. Four states of one screen
 
@@ -53,7 +61,16 @@ How I checked in the local Chromium browser on the reservation screen:
 
 The reservation screen's initial dependency chain is the HTML document, two linked assets in parallel (CSS and deferred JavaScript), then the availability request from the script. Booking adds one write followed by an availability refresh.
 
-How I checked: The route and browser script show these dependencies. Browser timing was unavailable in the local inspection environment. A cache-disabled Network trace with elapsed time is pending for the public deployment.
+How I checked: On 2026-12-14, I reloaded the signed-in live reservation page in Chrome DevTools Network with Disable cache checked and no throttling. Filtering to the application hostname showed these four requests. The browser tab had an existing connection, and this single run measures a warm Render instance.
+
+| Request | Status | Duration | Transferred |
+| --- | --- | --- | --- |
+| `GET /labs/1` | 200 | 292 ms | 1.1 kB |
+| `GET /assets/app.css` | 200 | 103 ms | 1.7 kB |
+| `GET /assets/booking.js` | 200 | 108 ms | 3.2 kB |
+| `GET /api/labs/1/slots?date=2026-12-14` | 200 | 71 ms | 0.5 kB |
+
+The two assets overlapped and the availability fetch was initiated by booking.js. DevTools reported 6.4 kB transferred for the filtered requests. DOMContentLoaded was 502 ms and the load event was 555 ms. The unfiltered Finish marker was 760 ms and included background requests from outside the application hostname. [Measured page](https://campus-workstations-273223006.onrender.com/labs/1)
 
 ## 6. Security basics checked
 
@@ -61,8 +78,8 @@ How I checked: Two signed-in test users and one signed-out request exercised aut
 
 ## 7. Known gaps, ranked by risk
 
-1. Public HTTPS, live database health and Google sign-in are verified. Restore/rollback and preservation of an application record across a real Render deployment are pending.
-2. The local Chromium walkthrough in [docs/UI.md](docs/UI.md) records all five screens and all four states. Checked widths were 380, 768 and 1280 px. No heading, status, first control group or results start moved during the nine measured delayed data loads. Six local screenshots document the reservation and model states. Live request timings remain pending.
+1. A Neon point-in-time restore has not been exercised. The application rollback and reservation persistence results cover Render releases against the existing database.
+2. The local Chromium walkthrough in [docs/UI.md](docs/UI.md) records all five screens and all four states. The live timing measurement covers one signed-in reservation page load on a warm instance. Cold-start latency was outside the measurement.
 3. A real Gemini request and actual token usage have not been measured. Timeout and fallback are covered with a fake provider.
 
 ## 8. Model feature
