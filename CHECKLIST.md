@@ -30,6 +30,7 @@ Oguzay Yildiz · 273223006
 - [x] Observed model loading, suggestion and fallback with a fake provider. An HTTP test confirmed that suggesting a slot writes no booking.
 - [x] Captured six screenshots for the four reservation states and model waiting and fallback. See docs/UI.md.
 - [ ] Complete state and layout coverage across every screen. Exercise 4 is 33/34. The all-items UI checklist remains open.
+- [x] Verified live invalid JSON, missing-page and signed-out write responses (400, 404 and 401).
 - [ ] Verify real Google sign-in, a live application record across redeployment, rollback and the live request waterfall.
 
 ## Exercise 5 · Peer review

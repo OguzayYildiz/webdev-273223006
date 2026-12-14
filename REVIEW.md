@@ -25,4 +25,4 @@ The separate student-led manual pass is pending. The initial source walkthrough 
 
 ## Replies to the review of my project
 
-Pending Ahmet's review of this project. No received findings, test-first corrective commits or redeployment results were available to record.
+The review of Campus Workstations is still pending. Ahmet's published review dated by this check on 2026-12-14 covers a different repository. No findings about Campus Workstations have been received to triage or link to corrective commits.

@@ -32,6 +32,7 @@ How I checked: The application, OAuth adapter and MCP entry point read these var
 
 - Database unavailable: `/health` returns JSON with 503. The test used a database adapter that raises an error and observed the public response without internal details.
 - Google unavailable or misconfigured: Password sign-in remains available. Tests used a fake provider and checked invalid, expired and unverified callbacks as well as a verified login on the existing account.
+- Live invalid input and missing page: A sign-in request with invalid JSON returned HTTP 400 with a readable message. A request to an unknown page returned 404 with a readable message. Observed on 2026-12-14.
 - Invalid booking date: The browser displayed “Choose a valid date.”. An API test also observed 422.
 - Bad release: The Render rollback and its duration still need live verification. The Lab 2 coverage job did fail on the failing code and kept the CI run red.
 
@@ -54,7 +55,7 @@ How I checked: The route and browser script show these dependencies. Browser tim
 
 ## 6. Security basics checked
 
-How I checked: Two signed-in test users and one signed-out request exercised authorization against the test database. The server returned 403 and 401 for disallowed cancellation, and only the owner could cancel. The OAuth test observed HttpOnly, SameSite=Lax and Secure on the resulting session cookie. A test confirmed that a digest of the session token is stored in the database. `node checks/ex2.mjs` passed its repository secret scan. The current history should also be checked before final hand-in.
+How I checked: Two signed-in test users and one signed-out request exercised authorization against the test database. The server returned 403 and 401 for disallowed cancellation, and only the owner could cancel. The OAuth test observed HttpOnly, SameSite=Lax and Secure on the resulting session cookie. A test confirmed that a digest of the session token is stored in the database. `node checks/ex2.mjs` passed its repository secret scan. A provider-pattern scan of added lines in the local Git history returned zero matches on 2026-12-14. The student manual history review is still due. A signed-out request to the live booking write endpoint returned HTTP 401 with a readable message.
 
 ## 7. Known gaps, ranked by risk
 
