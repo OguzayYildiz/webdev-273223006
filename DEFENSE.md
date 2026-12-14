@@ -6,6 +6,8 @@
      wrote the code; everyone in the room knows it did, and the course required it.
      It will ask whether the system is yours. -->
 
+**Status — student answers pending.** Use the evidence at the end to prepare your own answers for the [course defence](https://webdev-course.tu-sofia.workers.dev/en/guides/defense/).
+
 ## What it does
 
 <!-- Two sentences, then the demo. Who uses it, and for what. -->
@@ -45,3 +47,11 @@
 <!-- Answer this one honestly, in writing, before the defence. Everybody has one.
      Finding it now means you either learn it or say so plainly on the day, and both
      of those go better than being shown it by somebody else. -->
+
+## Evidence to consult while preparing
+
+- Follow a booking from [the HTTP adapter](src/booking-routes.js) through [the booking service](src/services/booking.js) to [the database adapter](src/data/bookings.js). Compare that route with [the MCP tool entry points](mcp-server/project-tools.js).
+- Follow [the Google callback](src/services/google.js) and [the session service](src/services/auth.js). Use [the HTTP tests](test/bookings.test.js) to locate the cancellation ownership, model suggestion and MCP acceptance cases.
+- Follow [the model adapter](src/services/suggestion.js) and [its tests](test/suggestion.test.js). The tests use fake providers. The acceptance check observes that requesting a suggestion creates no booking.
+- Use [the Lab 4 readiness report](READINESS.md#1-live-url-and-how-to-verify-it) for the real Google sign-in, redeploy, rollback and booking-persistence evidence. The report also records the [live network measurement](READINESS.md#5-request-waterfall) and [known gaps](READINESS.md#7-known-gaps-ranked-by-risk).
+- Bring [the two KernelPulse review passes](REVIEW.md#precision-per-pass) and the [Lab submission checklist](CHECKLIST.md#exercise-5--peer-review). Prepare to explain one confirmed finding using its evidence and why the ownership candidate was ruled out.

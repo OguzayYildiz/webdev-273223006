@@ -41,6 +41,7 @@ Oguzay Yildiz · 273223006
 - [x] Pinned 13ahmeteren/webdev1-273223026 at fbcbab2 and recorded six source-review candidates in REVIEW.md. The Exercise 5 structural check reported 14/16.
 - [x] Verified the KernelPulse model and fallback overwrite finding in Chromium with local synthetic responses. Confirmed both cases and zero benchmark writes. Recorded five confirmed findings and one false positive.
 - [x] Completed an independent KernelPulse review in a separate session, compared both passes and verified the additional findings against source, Chromium and disposable SQLite. See REVIEW.md.
+- [x] Linked the verified project evidence and relevant code in DEFENSE.md for the student's preparation.
 - [ ] Complete student triage and the manual review, and receive reciprocal feedback.
 - [ ] Record any peer-requested fixes with failing-test and fix commits, then verify CI and redeployment.
 - [ ] Write student-authored DEFENSE.md and complete the course assistant walkthrough.
