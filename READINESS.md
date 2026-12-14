@@ -80,13 +80,15 @@ How I checked: Two signed-in test users and one signed-out request exercised aut
 
 1. A Neon point-in-time restore has not been exercised. The application rollback and reservation persistence results cover Render releases against the existing database.
 2. The local Chromium walkthrough in [docs/UI.md](docs/UI.md) records all five screens and all four states. The live timing measurement covers one signed-in reservation page load on a warm instance. Cold-start latency was outside the measurement.
-3. A real Gemini request and actual token usage have not been measured. Timeout and fallback are covered with a fake provider.
+3. Live Gemini suggestions have been verified. Actual token usage and latency were outside the browser check. Timeout and fallback are covered with a fake provider.
 
 ## 8. Model feature
 
 The submitted scheduling preference leaves the app for Gemini along with a limited list of candidate slot IDs, workstation labels, dates and hours. Account identifiers, email, cookies and other students' bookings stay inside the application. The service allows up to four seconds for the provider. With no key, a timeout, a rate limit or an unusable response, the manual controls stay available. The service checks that a suggested slot still exists and is available before showing it.
 
 How I checked: The test suite uses fake clients to inspect the outgoing data, simulate rate limits and timeout, and verify the second availability check. The unconfigured browser showed a fallback message. At the standard list price checked on 2026-11-24, an illustrative 1,000 input tokens at $0.30 per million and 100 output tokens at $2.50 per million total $0.00055. This is a price estimate using assumed token counts. [Gemini 3.5 Flash-Lite pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
+
+Live verification on 2026-12-14 used the Campus Workstations project's Gemini key in Render. For 2026-12-16 and the synthetic preference “before noon,” the app suggested Lab 4 Test PC at 09:00 Europe/Sofia. The Book button remained available and My bookings showed no upcoming bookings. The check did not press Book. [Render deployment](https://dashboard.render.com/web/srv-dc6ac1h5efls73b1rlsg/deploys/dep-dcg3sbmgekts73c1jic0)
 
 ## 9. MCP
 

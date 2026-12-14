@@ -28,6 +28,7 @@ Oguzay Yildiz · 273223006
 - [x] Linux CI passed the app tests, coverage, MCP and course checks. It built the image and verified session and lab data survived replacement of the app container against a separate PostgreSQL container. [CI evidence](https://github.com/OguzayYildiz/webdev-273223006/actions/runs/45395234183)
 - [x] Checked all five screens at 380, 768 and 1280 px in Chromium. Verified form labels, page titles, touch targets and the keyboard booking flow.
 - [x] Observed model loading, suggestion and fallback with a fake provider. An HTTP test confirmed that suggesting a slot writes no booking.
+- [x] Verified a live Gemini slot suggestion after the Render configuration deploy. The suggested slot remained bookable and My bookings showed no upcoming bookings. See READINESS.md.
 - [x] Captured six screenshots for the four reservation states and model waiting and fallback. See docs/UI.md.
 - [x] Verified loading, empty, error, success and layout stability across the five screens in Chromium with a disposable fixture. See docs/UI.md.
 - [x] Verified live invalid JSON, missing-page and signed-out write responses (400, 404 and 401).
