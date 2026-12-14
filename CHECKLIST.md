@@ -31,7 +31,8 @@ Oguzay Yildiz · 273223006
 - [x] Captured six screenshots for the four reservation states and model waiting and fallback. See docs/UI.md.
 - [ ] Complete state and layout coverage across every screen. Exercise 4 is 33/34. The all-items UI checklist remains open.
 - [x] Verified live invalid JSON, missing-page and signed-out write responses (400, 404 and 401).
-- [ ] Verify real Google sign-in, a live application record across redeployment, rollback and the live request waterfall.
+- [x] Verified real Google sign-in on Render on 2026-12-14. The protected labs page stayed signed in after reload.
+- [ ] Verify a live application record across redeployment, rollback and the live request waterfall.
 
 ## Exercise 5 · Peer review
 

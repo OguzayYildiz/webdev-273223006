@@ -8,6 +8,8 @@ The Campus Workstations web service is deployed on Render's free Docker plan and
 
 How I checked: Render listed source commit 0e40c27 as Deployed with a 23-second Blueprint deployment. The public root redirected to the Campus Workstations sign-in page. After the Render wake-up screen, the public health endpoint returned HTTP 200 and `{"status":"ok","db":"ok"}`. The course Exercise 4 check passed 33/34, with the all-items UI checklist check still open. [Health endpoint](https://campus-workstations-273223006.onrender.com/health) · [Source commit](https://github.com/OguzayYildiz/webdev-273223006/commit/0e40c27)
 
+On 2026-12-14, Render marked the environment update for c846a17 live. The first Google callback displayed a verification error. A fresh sign-in completed through Google and opened the protected /labs page. After reloading, the Computer labs heading and Sign out button were still visible. [Render deployment](https://dashboard.render.com/web/srv-dc6ac1h5efls73b1rlsg/deploys/dep-dcg2hchksfps73f8l9og)
+
 Linux CI separately verified that a lab record and staff session survived replacement of the application container while the PostgreSQL container stayed up. [CI evidence](https://github.com/OguzayYildiz/webdev-273223006/actions/runs/45395234183)
 
 ## 2. Environment variables
@@ -59,7 +61,7 @@ How I checked: Two signed-in test users and one signed-out request exercised aut
 
 ## 7. Known gaps, ranked by risk
 
-1. Public HTTPS and the live database health are verified. Google sign-in, restore/rollback and preservation of an application record across a real Render deployment are pending.
+1. Public HTTPS, live database health and Google sign-in are verified. Restore/rollback and preservation of an application record across a real Render deployment are pending.
 2. All five screens were checked at 380, 768 and 1280 px in Chromium. The local walkthrough in docs/UI.md records the states exercised. Six local screenshots document the reservation states and the model waiting and fallback states. Full state and layout coverage and live request timings remain pending.
 3. A real Gemini request and actual token usage have not been measured. Timeout and fallback are covered with a fake provider.
 
